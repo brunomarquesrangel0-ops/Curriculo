@@ -1,0 +1,91 @@
+:root {
+    --primary: #6366f1;
+    --bg: #0f172a;
+    --text: #f8fafc;
+    --glass: rgba(255, 255, 255, 0.05);
+    background-image: url('imgs/IMG_20250330_141026604_HDR.jpg');
+}
+.avatar {
+    width: 100px;
+    height: 100px;
+    /* Linha principal para a imagem: */
+    background-image: url('imgs/IMG_20250330_141026604_HDR.jpg'); 
+    
+    /* Ajustes para a foto ficar perfeita: */
+    background-size: cover;    /* Faz a foto preencher o círculo sem distorcer */
+    background-position: center; /* Centraliza o rosto na imagem */
+    border-radius: 50%;        /* Mantém o formato circular */
+    border: 3px solid var(--primary); /* Opcional: adiciona uma borda colorida */
+    margin: 0 auto 20px;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    
+}
+
+.container {
+    display: flex;
+    width: 900px;
+    height: 600px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 30%;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+
+nav ul { list-style: none; padding: 0; margin-top: 50px; }
+nav li {
+    padding: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 8px;
+    margin-bottom: 5px;
+}
+
+nav li.active, nav li:hover {
+    background: var(--primary);
+}
+
+.content {
+    flex: 1;
+    padding: 40px;
+    position: relative;
+}
+
+.section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.section.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.skill-tag {
+    display: inline-block;
+    padding: 8px 15px;
+    background: var(--primary);
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 0.9rem;
+}
